@@ -1,0 +1,49 @@
+{
+  "type": "record",
+  "name": "DecimalTest",
+  "fields": [
+    {
+      "name": "implicit",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 3,
+        "scale": 2
+      },
+      "default": "\\u013a"
+    },
+    {
+      "name": "explicit",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 13,
+        "scale": 11
+      }
+    },
+    {
+      "name": "explicit_with_default",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 7,
+        "scale": 5
+      },
+      "default": "\\u04cb2f"
+    },
+    {
+      "name": "explicit_with_null_default",
+      "type": [
+        "null",
+        {
+          "type": "bytes",
+          "logicalType": "decimal",
+          "precision": 7,
+          "scale": 5
+        }
+      ],
+      "default": null
+    }
+  ],
+  "doc": "Some Decimal Tests"
+}

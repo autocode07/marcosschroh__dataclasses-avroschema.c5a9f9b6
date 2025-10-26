@@ -1,0 +1,32 @@
+{
+    "type": "record",
+    "name": "User",
+    "fields": [
+        {
+            "name": "name",
+            "type": "string"
+        },
+        {
+            "name": "age",
+            "type": "long"
+        },
+        {
+            "name": "friends",
+            "type": {
+                "type": "map",
+                "values": "User",
+                "name": "friend"
+            }
+        },
+        {
+            "name": "teamates",
+            "type": {
+                "type": "map",
+                "values": "User",
+                "name": "teamate"
+            },
+            "default":  {}
+        } 
+    ],
+    "doc": "User with self reference as friends"
+}
