@@ -317,13 +317,6 @@ class ModelGenerator:
                 self.imports.add("import typing")
 
                 language_types_list = []
-                for type in field_types:
-                    if isinstance(type, dict):
-                        # it is a complex type like array, dict, enum, fixed or record
-                        # it needs to be render
-                        language_types_list.append(self.render_field(field=type, model_name=model_name))
-                    else:
-                        language_types_list.append(self.get_language_type(type=type, default=type))
 
                 language_types_repr = ", ".join(
                     [self.get_language_type(type=type, default=type) for type in language_types_list]
