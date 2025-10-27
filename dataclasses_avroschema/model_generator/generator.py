@@ -182,11 +182,6 @@ class ModelGenerator:
             # override the type so it can be use to get the default value in case that is needed
             type = field.get("logicalType") or field["type"]["logicalType"]
             language_type = self.parse_logical_type(field=field)
-
-            if type == field_utils.DECIMAL:
-                # set default to None because all the decimal has a default by design
-                # and they are calculated in _parse_decimal method
-                default = None
         elif isinstance(type, dict):
             language_type = self.render_field(field=type, model_name=model_name)
         elif isinstance(type, list):
@@ -194,23 +189,6 @@ class ModelGenerator:
         elif type == field_utils.ARRAY:
             is_complex_type = True
             language_type = self.parse_array(field=field, model_name=model_name)
-        elif type == field_utils.MAP:
-            is_complex_type = True
-            language_type = self.parse_map(field=field, model_name=model_name)
-        elif type == field_utils.ENUM:
-            is_complex_type = True
-            language_type = self.parse_enum(field=field)
-        elif type == field_utils.FIXED:
-            is_complex_type = True
-            language_type = self.parse_fixed(field=field)
-        elif type == field_utils.RECORD:
-            record = f"\n{self.render_class(schema=field)}"
-            is_complex_type = True
-            self.extras.append(record)
-            language_type = stringcase.pascalcase(field["name"])
-        else:
-            # Native field or Logical type using a native
-            language_type = self.get_language_type(type=type)
 
         if is_complex_type:
             # If the field is a complext type, we need to return just the language_type
