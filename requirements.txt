@@ -5,7 +5,7 @@ faust-streaming
 dacite>=1.6.0
 faker>=8.1.1
 stringcase>=1.2.0
-pydantic>=1.9.0 
+pydantic>=2.13.3 
 
 # Code quality
 # ------------------------------------------------------------------------------
