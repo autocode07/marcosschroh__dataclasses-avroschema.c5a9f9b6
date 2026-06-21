@@ -1,4 +1,4 @@
-fastavro>=1.5.4
+fastavro>=1.12.2
 inflect>=5.4.0
 pytz
 faust-streaming
