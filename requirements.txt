@@ -1,5 +1,5 @@
 fastavro>=1.5.4
-inflect>=5.4.0
+inflect>=7.5.0
 pytz
 faust-streaming
 dacite>=1.6.0
